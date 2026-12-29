@@ -1,10 +1,12 @@
 {
   "name": "atlas-top1-estudos-dados-ia",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Atlas Top 1% — Plano de Estudos Interativo em Engenharia de Software, Arquitetura, Full Stack, Java, .NET, Python, Dados e IA",
+  "description": "Atlas Top 1%: plano de estudos diário para vagas de dados e IA",
   "scripts": {
-    "validate": "node scripts/validate.mjs"
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node scripts/testar.mjs",
+    "start": "python -m http.server 8123"
   }
 }
