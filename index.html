@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Top 1% — Plano de Estudos em Engenharia, Dados & IA</title>
+  <meta name="description" content="Plano completo de estudos focado em vagas de Dados e IA, passando por CS, Engenharia de Software, Arquitetura, Full Stack, Java e .NET com foco principal em Python." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#visao" class="brand" data-nav="visao">
+          <span class="brand-mark" aria-hidden="true">01%</span>
+          <div class="brand-text">
+            <span class="brand-title">Atlas Top 1%</span>
+            <span class="brand-subtitle">Engenharia · Dados &amp; IA</span>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <button class="nav-btn is-active" data-tab="visao" type="button">Visão Geral</button>
+          <button class="nav-btn" data-tab="trilha" type="button">Trilha Completa</button>
+          <button class="nav-btn" data-tab="biblioteca" type="button">Biblioteca Top 1%</button>
+          <button class="nav-btn" data-tab="mercado" type="button">Vagas &amp; Cobertura</button>
+          <button class="nav-btn" data-tab="sync" type="button">Sincronizar</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="progress-pill" title="Progresso total da trilha">
+            <span class="progress-pill-dot" aria-hidden="true"></span>
+            <span id="headerProgressText" class="mono">0%</span>
+          </div>
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+            <span id="themeIcon">☾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Bar -->
+    <nav class="mobile-nav" aria-label="Navegação móvel">
+      <button class="mobile-nav-btn is-active" data-tab="visao" type="button">Visão</button>
+      <button class="mobile-nav-btn" data-tab="trilha" type="button">Trilha</button>
+      <button class="mobile-nav-btn" data-tab="biblioteca" type="button">Recursos</button>
+      <button class="mobile-nav-btn" data-tab="mercado" type="button">Vagas</button>
+      <button class="mobile-nav-btn" data-tab="sync" type="button">Sync</button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Main Content Container -->
+    <main class="container main-content">
+      <!-- VIEW 1: VISÃO GERAL -->
+      <section id="view-visao" class="view is-active" aria-labelledby="hero-heading">
+        <div class="hero-card">
+          <div class="hero-main">
+            <div class="eyebrow">CURRÍCULO VERIFICADO · DADOS &amp; IA COM FUNDAÇÃO DE ENGENHARIA</div>
+            <h1 id="hero-heading" class="hero-title">
+              Da base de Engenharia &amp; Arquitetura até o <span class="accent-text">Top 1% em Dados e IA</span>
+            </h1>
+            <p class="hero-desc">
+              Sequência orientada às vagas reais de <strong>Data Engineer, ML Engineer, AI Engineer e Full-Stack AI</strong>:
+              fundamentos de CS, Arquitetura e Full Stack, passagem estratégica por <strong>Java</strong> e <strong>.NET</strong>,
+              e mergulho profundo em <strong>Python</strong> para Dados, ML, Deep Learning e Sistemas de IA em produção.
+            </p>
+            <div class="hero-actions">
+              <button id="btnContinueStudy" class="btn btn-primary" type="button">Continuar próximo módulo</button>
+              <button class="btn btn-secondary" data-jump="biblioteca" type="button">Explorar Biblioteca Top 1%</button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-label">Progresso Geral</span>
+              <span id="kpiPercent" class="stat-value mono">0%</span>
+              <div class="progress-track"><div id="kpiBar" class="progress-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="stat-grid-mini">
+              <div class="mini-stat">
+                <span class="stat-label">Horas Concluídas</span>
+                <span id="kpiHours" class="mini-value mono">0 / 1.480h</span>
+              </div>
+              <div class="mini-stat">
+                <span class="stat-label">Módulos</span>
+                <span id="kpiModules" class="mini-value mono">0 / 40</span>
+              </div>
+              <div class="mini-stat">
+                <span class="stat-label">Capstones</span>
+                <span id="kpiCapstones" class="mini-value mono">0 / 10</span>
+              </div>
+              <div class="mini-stat">
+                <span class="stat-label">Recursos Lidos</span>
+                <span id="kpiResources" class="mini-value mono">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls Row: Target Role + Weekly Pace -->
+        <div class="grid-2 section-gap">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Lente de Vaga-Alvo</h2>
+                <p class="card-sub">Filtre o foco para ver o alinhamento de cada fase com o cargo desejado.</p>
+              </div>
+            </div>
+            <div id="roleFilterGroup" class="pill-group" role="group" aria-label="Selecionar vaga-alvo">
+              <button class="pill is-active" data-role="Todos" type="button">Full Top 1% (Todos)</button>
+              <button class="pill" data-role="Data Engineer" type="button">Data Engineer</button>
+              <button class="pill" data-role="ML Engineer" type="button">ML Engineer</button>
+              <button class="pill" data-role="AI Engineer" type="button">AI Engineer</button>
+              <button class="pill" data-role="Full-Stack AI" type="button">Full-Stack AI</button>
+            </div>
+            <div id="roleInsightBox" class="insight-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Calculadora de Ritmo Semanal</h2>
+                <p class="card-sub">Ajuste suas horas líquidas de estudo por semana para recalcular o cronograma.</p>
+              </div>
+              <span id="paceBadge" class="badge badge-primary mono">20h / sem</span>
+            </div>
+            <div class="pace-controls">
+              <input id="paceSlider" type="range" min="8" max="40" step="2" value="20" aria-label="Horas de estudo por semana" />
+              <div class="pace-presets">
+                <button class="chip" data-pace="10" type="button">10h/sem</button>
+                <button class="chip" data-pace="15" type="button">15h/sem</button>
+                <button class="chip is-active" data-pace="20" type="button">20h/sem</button>
+                <button class="chip" data-pace="25" type="button">25h/sem</button>
+                <button class="chip" data-pace="30" type="button">30h/sem</button>
+              </div>
+            </div>
+            <div id="paceSummary" class="pace-summary"></div>
+          </div>
+        </div>
+
+        <!-- Next Recommended Action -->
+        <div id="nextUpCard" class="next-up-card section-gap"></div>
+
+        <!-- 4 Acts Overview -->
+        <div class="section-gap">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Arquitetura da Jornada — 4 Atos &amp; 10 Fases</h2>
+              <p class="section-sub">Ordem estrita por dependência técnica: cada ato destrava o seguinte sem lacunas.</p>
+            </div>
+            <button class="btn btn-secondary" data-jump="trilha" type="button">Abrir Trilha Interativa</button>
+          </div>
+          <div id="actsOverviewGrid" class="acts-grid"></div>
+        </div>
+
+        <!-- Anti-Vibe Coding Method Banner -->
+        <div class="method-banner section-gap">
+          <div class="method-item">
+            <span class="method-tag mono">REGRA 01</span>
+            <h3>Modo Forja vs Modo Entrega</h3>
+            <p>Ao aprender um conceito novo, desligue o autocompletar e implemente na mão. Use IA apenas como tutor socrático — jamais para pular o esforço cognitivo.</p>
+          </div>
+          <div class="method-item">
+            <span class="method-tag mono">REGRA 02</span>
+            <h3>Prova em Produção</h3>
+            <p>Cada fase exige um Projeto Capstone com critérios objetivos de pronto (testes, benchmarks, SQL auditado ou evals) + 1 Checkpoint sem ajuda.</p>
+          </div>
+          <div class="method-item">
+            <span class="method-tag mono">REGRA 03</span>
+            <h3>Por que Java &amp; .NET antes de Python?</h3>
+            <p>A JVM move Spark, Kafka e Flink; o .NET domina backends corporativos com DDD/CQRS. Essa forja transforma seu Python de “script” em engenharia Staff.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: TRILHA COMPLETA -->
+      <section id="view-trilha" class="view" aria-labelledby="trilha-heading">
+        <div class="section-head">
+          <div>
+            <h1 id="trilha-heading" class="page-title">Trilha Completa de Estudos</h1>
+            <p class="section-sub">Marque módulos, projetos e checkpoints concluídos. Suas anotações são salvas automaticamente.</p>
+          </div>
+          <div class="head-actions">
+            <button id="btnExpandAll" class="btn btn-secondary" type="button">Expandir todas</button>
+            <button id="btnCollapseAll" class="btn btn-secondary" type="button">Recolher todas</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input id="roadmapSearch" class="input search-input" type="search" placeholder="Buscar tópico, tecnologia ou projeto (ex: Kafka, dbt, PyTorch, DDD)..." aria-label="Buscar na trilha" />
+          <select id="filterAct" class="select" aria-label="Filtrar por ato">
+            <option value="all">Todos os Atos</option>
+            <option value="ato-1">Ato I · CS, Arquitetura &amp; Full Stack</option>
+            <option value="ato-2">Ato II · Java &amp; .NET</option>
+            <option value="ato-3">Ato III · Python &amp; Engenharia de Dados</option>
+            <option value="ato-4">Ato IV · Matemática, ML, DL &amp; AI Eng</option>
+          </select>
+          <select id="filterLang" class="select" aria-label="Filtrar por linguagem">
+            <option value="all">Todas as Linguagens</option>
+            <option value="Agnóstico">Agnóstico / Fundamentos</option>
+            <option value="TypeScript/Web">TypeScript / Web</option>
+            <option value="Java / JVM">Java / JVM</option>
+            <option value=".NET / C#">.NET / C#</option>
+            <option value="Python">Python (Foco Principal)</option>
+          </select>
+          <select id="filterStatus" class="select" aria-label="Filtrar por status">
+            <option value="all">Todos os Status</option>
+            <option value="pending">Pendentes</option>
+            <option value="done">Concluídos</option>
+          </select>
+        </div>
+
+        <div id="roadmapList" class="roadmap-list"></div>
+      </section>
+
+      <!-- VIEW 3: BIBLIOTECA TOP 1% -->
+      <section id="view-biblioteca" class="view" aria-labelledby="bib-heading">
+        <div class="section-head">
+          <div>
+            <h1 id="bib-heading" class="page-title">Biblioteca Curada Top 1%</h1>
+            <p class="section-sub">Apenas obras canônicas, cursos universitários, seminários, podcasts e papers com links oficiais verificados.</p>
+          </div>
+          <div id="bibCounter" class="badge badge-neutral mono">0 recursos</div>
+        </div>
+
+        <div class="filter-bar">
+          <input id="libSearch" class="input search-input" type="search" placeholder="Buscar por título, autor ou tema (ex: Kleppmann, Chip Huyen, Stanford, Kafka)..." aria-label="Buscar na biblioteca" />
+          <select id="libType" class="select" aria-label="Filtrar por tipo">
+            <option value="all">Todos os Formatos</option>
+            <option value="Livro">Livros</option>
+            <option value="Curso / Aula">Cursos / Aulas</option>
+            <option value="Vídeo / Palestra">Vídeos / Palestras</option>
+            <option value="Seminário">Seminários</option>
+            <option value="Podcast">Podcasts</option>
+            <option value="Paper / Doc">Papers / Docs Oficiais</option>
+          </select>
+          <select id="libArea" class="select" aria-label="Filtrar por área">
+            <option value="all">Todas as Áreas</option>
+            <option value="CS & Arquitetura">CS &amp; Arquitetura</option>
+            <option value="Full Stack">Full Stack</option>
+            <option value="Java / JVM">Java / JVM</option>
+            <option value=".NET / C#">.NET / C#</option>
+            <option value="Python">Python</option>
+            <option value="Engenharia de Dados">Engenharia de Dados</option>
+            <option value="ML & Matemática">ML &amp; Matemática</option>
+            <option value="Deep Learning & LLMs">Deep Learning &amp; LLMs</option>
+            <option value="AI Eng & MLOps">AI Eng &amp; MLOps</option>
+          </select>
+          <select id="libCost" class="select" aria-label="Filtrar por custo">
+            <option value="all">Gratuitos e Pagos</option>
+            <option value="Gratuito">Somente Gratuitos</option>
+            <option value="Pago">Livros / Pagos</option>
+          </select>
+          <select id="libState" class="select" aria-label="Filtrar por status pessoal">
+            <option value="all">Todos</option>
+            <option value="saved">Na minha fila</option>
+            <option value="done">Já consumidos</option>
+          </select>
+        </div>
+
+        <div id="libraryGrid" class="library-grid"></div>
+      </section>
+
+      <!-- VIEW 4: RADAR DE VAGAS & COBERTURA -->
+      <section id="view-mercado" class="view" aria-labelledby="mercado-heading">
+        <div class="section-head">
+          <div>
+            <h1 id="mercado-heading" class="page-title">Radar de Vagas &amp; Matriz de Cobertura</h1>
+            <p class="section-sub">Como este currículo cobre os requisitos reais de 2025–2026 cruzando roadmap.sh, OSSU e Teach Yourself CS.</p>
+          </div>
+        </div>
+
+        <div id="marketRolesGrid" class="roles-grid"></div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Matriz de Cobertura Curricular</h2>
+              <p class="card-sub">Todo tópico estrutural dos currículos de referência tem lugar explícito no plano — ou motivo claro para ficar fora do núcleo.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tópico / Competência</th>
+                  <th>Origem de Referência</th>
+                  <th>Onde Entra</th>
+                  <th>Profundidade</th>
+                  <th>Justificativa</th>
+                </tr>
+              </thead>
+              <tbody id="coverageTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">O que foi consultado — Fontes Verificadas</h2>
+              <p class="card-sub">Transparência metodológica: URLs canônicas oficiais consultadas para estruturar este plano.</p>
+            </div>
+          </div>
+          <div id="evidenceList" class="evidence-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SINCRONIZAR ENTRE MÁQUINAS -->
+      <section id="view-sync" class="view" aria-labelledby="sync-heading">
+        <div class="section-head">
+          <div>
+            <h1 id="sync-heading" class="page-title">Acesso &amp; Sincronização Entre Máquinas</h1>
+            <p class="section-sub">Seu progresso fica salvo automaticamente neste navegador. Use uma das 3 opções abaixo para continuar de qualquer outro computador ou celular.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">1. Link Mágico de Transferência</h2>
+            <p class="card-sub">Gera um link instantâneo com todo o seu progresso, ritmo e biblioteca salva. Basta abrir o link em outra máquina para restaurar em 1 clique.</p>
+            <div class="sync-actions">
+              <button id="btnCopyMagicLink" class="btn btn-primary" type="button">Copiar Link Mágico</button>
+            </div>
+            <p class="helper-text">Ideal para passar do notebook para o celular ou PC do trabalho sem criar conta.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">2. Backup Local em Arquivo JSON</h2>
+            <p class="card-sub">Exporte seu progresso completo (incluindo todas as anotações de estudo) ou importe um arquivo salvo anteriormente.</p>
+            <div class="sync-actions">
+              <button id="btnExportJson" class="btn btn-secondary" type="button">Baixar Backup (.json)</button>
+              <label class="btn btn-secondary file-label">
+                Importar Backup (.json)
+                <input id="inputImportJson" type="file" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section-gap">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">3. Nuvem Pessoal via GitHub Gist (Opcional)</h2>
+              <p class="card-sub">Sincronize seu progresso em um Gist privado na sua própria conta do GitHub — 100% gratuito, sob seu controle e acessível de qualquer máquina.</p>
+            </div>
+            <span id="gistStatusBadge" class="badge badge-neutral">Não conectado</span>
+          </div>
+
+          <div class="gist-form">
+            <div class="form-field">
+              <label for="gistToken">GitHub Personal Access Token (escopo <code>gist</code>)</label>
+              <input id="gistToken" class="input" type="password" placeholder="ghp_... ou github_pat_..." autocomplete="off" />
+            </div>
+            <div class="form-field">
+              <label for="gistId">ID do Gist (deixe vazio na 1ª vez para criar automaticamente)</label>
+              <input id="gistId" class="input mono" type="text" placeholder="ex: a1b2c3d4e5f6..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="sync-actions">
+            <button id="btnGistPush" class="btn btn-primary" type="button">Enviar Progresso para Nuvem</button>
+            <button id="btnGistPull" class="btn btn-secondary" type="button">Baixar Progresso da Nuvem</button>
+            <button id="btnGistClear" class="btn btn-ghost" type="button">Desconectar credenciais locais</button>
+          </div>
+          <p class="helper-text">O token é salvo apenas no <code>localStorage</code> do seu navegador e enviado exclusivamente à API oficial <code>api.github.com/gists</code>.</p>
+        </div>
+
+        <div class="card section-gap danger-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Zerar Progresso Local</h2>
+              <p class="card-sub">Remove todos os checkboxes e notas salvos neste navegador. Recomendado baixar backup antes.</p>
+            </div>
+            <button id="btnResetProgress" class="btn btn-danger" type="button">Resetar tudo</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Atlas Top 1% · Plano de Estudos em Engenharia, Dados &amp; IA</span>
+        <span class="mono">4 Atos · 10 Fases · 40 Módulos · 1.480h</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
